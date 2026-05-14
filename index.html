@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VDCIM 2.0 – Nền tảng Quản lý Datacenter Thông minh | Viettel Network</title>
+  <meta name="description" content="VDCIM 2.0 – Hệ thống quản lý datacenter tự trị, nhận thức, bền vững cho kỷ nguyên AI. Từ giám sát thụ động đến điều hành tự trị." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:      #EE0033;
+      --red-dark: #C40029;
+      --navy:     #16213E;
+      --dark:     #0D1117;
+      --blue:     #0F3460;
+      --midblue:  #1A4A7A;
+      --white:    #FFFFFF;
+      --offwhite: #F4F7FC;
+      --light:    #E8EDF5;
+      --muted:    #64748B;
+      --text:     #1E293B;
+      --green:    #16A34A;
+      --amber:    #D97706;
+      --section-pad: 80px 0;
+      --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ────────────────────────────────────────────────── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      background: rgba(238,0,51,0.1);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.7;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 27px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      padding: 28px;
+    }
+
+    /* ─── 1. NAVIGATION ────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background .3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--red);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; color: #fff;
+    }
+    .nav-logo-text { font-size: 16px; font-weight: 800; color: var(--white); }
+    .nav-logo-text span { color: var(--red); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.75); transition: color .2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      font-weight: 700 !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px !important;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+    .nav-mobile { display: none; }
+
+    /* ─── 2. HERO ──────────────────────────────────────────────────── */
+    #hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--navy) 50%, var(--blue) 100%);
+      padding: 140px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(238,0,51,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 10%;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(15,52,96,0.6) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(238,0,51,0.15);
+      border: 1px solid rgba(238,0,51,0.3);
+      color: #FF6B8A;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; color: var(--red); font-size: 8px; }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-title span { color: var(--red); }
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .stat-number { font-size: 32px; font-weight: 900; color: var(--white); line-height: 1; }
+    .stat-number span { color: var(--red); }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 6px; }
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-dashboard {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+      backdrop-filter: blur(8px);
+    }
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .dash-title { font-size: 14px; font-weight: 700; color: var(--white); }
+    .dash-live {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: #4ADE80; font-weight: 600;
+    }
+    .dash-live::before { content: '●'; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .dash-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .dash-metric {
+      background: rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .dash-metric-val { font-size: 22px; font-weight: 800; color: var(--white); }
+    .dash-metric-val.red { color: var(--red); }
+    .dash-metric-val.green { color: #4ADE80; }
+    .dash-metric-val.amber { color: #FCD34D; }
+    .dash-metric-lbl { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+    .dash-bars { display: flex; flex-direction: column; gap: 10px; }
+    .dash-bar-row { display: flex; align-items: center; gap: 12px; }
+    .dash-bar-label { font-size: 11px; color: rgba(255,255,255,0.6); width: 60px; flex-shrink: 0; }
+    .dash-bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; }
+    .dash-bar-fill { height: 100%; border-radius: 3px; }
+    .dash-bar-pct { font-size: 11px; color: rgba(255,255,255,0.7); width: 32px; text-align: right; }
+
+    /* ─── 3. SOCIAL PROOF (Logos bar) ─────────────────────────────── */
+    #social-proof {
+      background: var(--offwhite);
+      padding: 32px 0;
+      border-top: 1px solid var(--light);
+      border-bottom: 1px solid var(--light);
+    }
+    .proof-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .proof-label { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .proof-items { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center; }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .proof-icon {
+      width: 36px; height: 36px;
+      background: var(--navy);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ─── 4. VALUE PROPOSITION ─────────────────────────────────────── */
+    #value {
+      padding: var(--section-pad);
+      background: var(--white);
+    }
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 56px;
+    }
+    .value-cards { display: flex; flex-direction: column; gap: 16px; }
+    .value-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--light);
+      transition: border-color .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .value-card:hover { border-color: rgba(238,0,51,0.25); box-shadow: 0 4px 20px rgba(238,0,51,0.08); }
+    .value-card.active { border-color: var(--red); box-shadow: 0 4px 20px rgba(238,0,51,0.12); }
+    .value-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .value-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .value-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    /* Comparison table */
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .compare-table th {
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .compare-table th:first-child { text-align: left; }
+    .compare-table th.col-vdcim { background: var(--navy); color: #fff; border-radius: 8px 8px 0 0; }
+    .compare-table th.col-world { background: var(--light); color: var(--muted); border-radius: 8px 8px 0 0; }
+    .compare-table td { padding: 11px 16px; border-bottom: 1px solid var(--light); }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td:not(:first-child) { text-align: center; }
+    .badge-green { color: var(--green); font-weight: 600; font-size: 13px; }
+    .badge-amber { color: var(--amber); font-weight: 600; font-size: 13px; }
+    .badge-red-text { color: var(--red); font-weight: 600; font-size: 13px; }
+
+    /* ─── 5. HOW IT WORKS ──────────────────────────────────────────── */
+    #how {
+      padding: var(--section-pad);
+      background: var(--offwhite);
+    }
+    .how-header { text-align: center; margin-bottom: 56px; }
+    .how-header .section-subtitle { margin: 0 auto; }
+    .how-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .how-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(to right, var(--light), var(--red), var(--light));
+      z-index: 0;
+    }
+    .how-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .how-step-dot {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    .how-step h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .how-step p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .step-badge {
+      position: absolute;
+      top: -8px; right: calc(50% - 40px);
+      background: var(--red);
+      color: #fff;
+      font-size: 10px; font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .step-current .how-step-dot { background: var(--navy); color: #fff; }
+    .step-target .how-step-dot { background: var(--red); color: #fff; }
+    .step-future .how-step-dot { background: linear-gradient(135deg, #7C3AED, #4F46E5); color: #fff; }
+    .step-done .how-step-dot { background: var(--light); color: var(--muted); }
+
+    /* ─── 6. FEATURES / MODULES ────────────────────────────────────── */
+    #features {
+      padding: var(--section-pad);
+      background: var(--white);
+    }
+    .features-header { text-align: center; margin-bottom: 56px; }
+    .features-header .section-subtitle { margin: 0 auto; }
+    .features-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: 1.5px solid var(--light);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      border: 1.5px solid var(--light);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .feature-card:hover { border-color: rgba(238,0,51,0.3); box-shadow: 0 6px 24px rgba(0,0,0,0.07); transform: translateY(-3px); }
+    .feature-emoji { font-size: 28px; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .feature-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .feature-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+    .badge-new { background: rgba(238,0,51,0.1); color: var(--red); }
+    .badge-roadmap { background: rgba(124,58,237,0.1); color: #7C3AED; }
+    .badge-current { background: rgba(22,163,74,0.1); color: var(--green); }
+
+    /* ─── 7. TESTIMONIALS / QUOTES ─────────────────────────────────── */
+    #testimonials {
+      padding: var(--section-pad);
+      background: var(--navy);
+    }
+    .testimonials-header { text-align: center; margin-bottom: 48px; }
+    .testimonials-header .section-title { color: var(--white); }
+    .testimonials-header .section-subtitle { color: rgba(255,255,255,0.6); margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .testimonial-stars { color: #FCD34D; font-size: 15px; margin-bottom: 16px; }
+    .testimonial-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 13px; font-weight: 700; color: var(--white); }
+    .testimonial-role { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    /* ─── 8. CTA SECTION ───────────────────────────────────────────── */
+    #cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 350px; height: 350px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #cta::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 280px; height: 280px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .cta-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    #cta h2 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 900; color: #fff; margin-bottom: 16px; line-height: 1.15; }
+    #cta p { font-size: 17px; color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 36px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white);
+      color: var(--red);
+      font-size: 15px; font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 8px;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: #fff;
+      font-size: 15px; font-weight: 600;
+      padding: 13px 27px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    /* ─── 9. FAQ ────────────────────────────────────────────────────── */
+    #faq {
+      padding: var(--section-pad);
+      background: var(--offwhite);
+    }
+    .faq-header { text-align: center; margin-bottom: 48px; }
+    .faq-header .section-subtitle { margin: 0 auto; }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--light);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+    .faq-q:hover { background: var(--offwhite); }
+    .faq-icon { font-size: 20px; color: var(--red); font-weight: 300; flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .25s;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 24px 20px; }
+
+    /* ─── 10. FOOTER ────────────────────────────────────────────────── */
+    #footer {
+      background: var(--dark);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-top: 12px; max-width: 280px; }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,0.5); transition: color .2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-divider { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 24px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .footer-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .footer-badge {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-mobile.open {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px 24px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav-mobile a { font-size: 15px; color: rgba(255,255,255,0.8); }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .value-grid { grid-template-columns: 1fr; }
+      .how-steps { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .how-steps::before { display: none; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      :root { --section-pad: 56px 0; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .how-steps { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .proof-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 1. NAVIGATION                                              -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-mark">V</div>
+        <div class="nav-logo-text">VD<span>CIM</span> 2.0</div>
+      </a>
+      <div class="nav-links">
+        <a href="#value">Giải pháp</a>
+        <a href="#how">Lộ trình</a>
+        <a href="#features">Tính năng</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cta" class="nav-cta">Liên hệ ngay →</a>
+      </div>
+      <div class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#value" onclick="toggleMenu()">Giải pháp</a>
+      <a href="#how" onclick="toggleMenu()">Lộ trình</a>
+      <a href="#features" onclick="toggleMenu()">Tính năng</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+      <a href="#cta" onclick="toggleMenu()" style="color:var(--red);font-weight:700;">Liên hệ ngay →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 2. HERO                                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Viettel Network Corporation · 2026</div>
+        <h1 class="hero-title">
+          Nền tảng Quản lý<br>
+          Datacenter<br>
+          <span>Thông minh VDCIM</span>
+        </h1>
+        <p class="hero-desc">
+          Từ giám sát thụ động đến <strong style="color:#fff">điều hành tự trị AI</strong> — VDCIM 2.0 tích hợp AI/ML, ESG/ISO 30134, Digital Twin và Liquid Cooling cho kỷ nguyên datacenter mật độ cao.
+        </p>
+        <div class="hero-cta">
+          <a href="#features" class="btn-primary">Khám phá tính năng →</a>
+          <a href="#how" class="btn-outline">Xem lộ trình</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-number">24<span>+</span></div>
+            <div class="stat-label">Module chức năng cốt lõi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">L<span>3</span></div>
+            <div class="stat-label">Mức độ trưởng thành DCIM (Uptime)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">980<span>TWh</span></div>
+            <div class="stat-label">Tiêu thụ điện DC toàn cầu 2030 (Gartner)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">100<span>%</span></div>
+            <div class="stat-label">Mục tiêu ESG Carbon Neutral 2030</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard visual -->
+      <div class="hero-visual">
+        <div class="hero-dashboard">
+          <div class="dash-header">
+            <div class="dash-title">VDCIM Live Dashboard</div>
+            <div class="dash-live">Realtime</div>
+          </div>
+          <div class="dash-metrics">
+            <div class="dash-metric">
+              <div class="dash-metric-val green">1.42</div>
+              <div class="dash-metric-lbl">PUE</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-val amber">78%</div>
+              <div class="dash-metric-lbl">REF</div>
+            </div>
+            <div class="dash-metric">
+              <div class="dash-metric-val red">0.28</div>
+              <div class="dash-metric-lbl">CUE</div>
+            </div>
+          </div>
+          <div class="dash-bars">
+            <div class="dash-bar-row">
+              <div class="dash-bar-label">Khối 1</div>
+              <div class="dash-bar-track"><div class="dash-bar-fill" style="width:92%;background:#22C55E;"></div></div>
+              <div class="dash-bar-pct">92%</div>
+            </div>
+            <div class="dash-bar-row">
+              <div class="dash-bar-label">Khối 2</div>
+              <div class="dash-bar-track"><div class="dash-bar-fill" style="width:87%;background:#3B82F6;"></div></div>
+              <div class="dash-bar-pct">87%</div>
+            </div>
+            <div class="dash-bar-row">
+              <div class="dash-bar-label">Khối 3</div>
+              <div class="dash-bar-track"><div class="dash-bar-fill" style="width:74%;background:#F59E0B;"></div></div>
+              <div class="dash-bar-pct">74%</div>
+            </div>
+            <div class="dash-bar-row">
+              <div class="dash-bar-label">Khối 4</div>
+              <div class="dash-bar-track"><div class="dash-bar-fill" style="width:61%;background:#EE0033;"></div></div>
+              <div class="dash-bar-pct">61%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 3. SOCIAL PROOF                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="social-proof">
+  <div class="container">
+    <div class="proof-inner">
+      <div class="proof-label">Được triển khai tại</div>
+      <div class="proof-items">
+        <div class="proof-item"><div class="proof-icon">🏢</div>Viettel IDC Hà Nội</div>
+        <div class="proof-item"><div class="proof-icon">🏢</div>Viettel IDC TP.HCM</div>
+        <div class="proof-item"><div class="proof-icon">🌐</div>Viettel Global DC</div>
+        <div class="proof-item"><div class="proof-icon">🔒</div>ISO 50001 Certified</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 4. VALUE PROPOSITION                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="value">
+  <div class="container">
+    <div class="section-tag">Giá trị cốt lõi</div>
+    <h2 class="section-title">Tại sao VDCIM dẫn đầu<br>trong kỷ nguyên AI?</h2>
+    <p class="section-subtitle">Hệ thống duy nhất kết hợp quản lý tài sản, giám sát realtime, vận hành tự động và tuân thủ ESG trong một nền tảng thống nhất.</p>
+
+    <div class="value-grid">
+      <div class="value-cards">
+        <div class="value-card active">
+          <div class="value-icon" style="background:rgba(238,0,51,0.1);">🧠</div>
+          <div>
+            <h3>AI/ML Dự báo & Bảo trì</h3>
+            <p>Predictive Maintenance phát hiện nguy cơ hỏng hóc trước 72 giờ, giảm 60% downtime không có kế hoạch.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(22,163,74,0.1);">🌿</div>
+          <div>
+            <h3>ESG / ISO 30134 Dashboard</h3>
+            <p>Đo lường đầy đủ PUE, REF, CUE, WUE, CER, ERF theo chuẩn quốc tế — sẵn sàng kiểm toán bền vững.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(15,52,96,0.1);">🔮</div>
+          <div>
+            <h3>Digital Twin & CFD Mô phỏng</h3>
+            <p>Kịch bản What-If bố trí rack với CFD realtime và Physics-Informed Neural Networks, tối ưu airflow.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(124,58,237,0.1);">⚡</div>
+          <div>
+            <h3>Closed-loop Automation</h3>
+            <p>Tự động điều chỉnh Chiller, quạt, phân bổ tải theo dữ liệu cảm biến — không cần can thiệp thủ công.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison table -->
+      <div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th style="font-size:13px;color:var(--muted);font-weight:600;text-align:left;padding-bottom:10px;">Tiêu chí</th>
+              <th class="col-vdcim">VDCIM 2.0</th>
+              <th class="col-world">Top thế giới</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Quản lý tài sản</td><td><span class="badge-green">✓ Đạt</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>Giám sát realtime</td><td><span class="badge-green">✓ Đạt</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>Workflow & Ticketing</td><td><span class="badge-green">✓ Đạt</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>AI/ML Dự báo</td><td><span class="badge-amber">⚠ Đang phát triển</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>ESG / ISO 30134</td><td><span class="badge-amber">⚠ Đang phát triển</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>Liquid Cooling</td><td><span class="badge-red-text">✗ Chưa có</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+            <tr><td>Digital Twin CFD</td><td><span class="badge-red-text">✗ Chưa có</span></td><td><span class="badge-green">✓ Đạt</span></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:20px;padding:16px;background:rgba(238,0,51,0.05);border-radius:8px;border-left:3px solid var(--red);">
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;"><strong style="color:var(--navy);">Mục tiêu 2027:</strong> Lấp đầy 100% khoảng cách bằng lộ trình AI-first — đưa VDCIM ngang tầm Schneider Electric EcoStruxure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 5. HOW IT WORKS                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="how">
+  <div class="container">
+    <div class="how-header">
+      <div class="section-tag">Lộ trình phát triển</div>
+      <h2 class="section-title">Từ Level 1 đến<br>Level 5 Tự trị</h2>
+      <p class="section-subtitle">VDCIM đi theo lộ trình 5 cấp độ của Uptime Institute — từ quản lý thủ công đến AI hoàn toàn tự vận hành hạ tầng datacenter.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step step-done">
+        <div class="how-step-dot" style="background:var(--light);color:var(--muted);">📋</div>
+        <h3>Level 1 – Sơ khai</h3>
+        <p>Quản lý rời rạc, thủ công, chỉ cảnh báo lỗi cơ bản</p>
+      </div>
+      <div class="how-step step-done">
+        <div class="how-step-dot" style="background:#DBEAFE;color:#1E40AF;">📊</div>
+        <h3>Level 2 – Phản ứng</h3>
+        <p>Phần mềm giám sát điện năng và môi trường</p>
+      </div>
+      <div class="how-step step-current">
+        <div class="how-step-dot">⚡</div>
+        <div class="step-badge">Hiện tại</div>
+        <h3>Level 3 – Chủ động</h3>
+        <p>Tích hợp toàn diện dữ liệu hạ tầng và vị trí</p>
+      </div>
+      <div class="how-step step-target">
+        <div class="how-step-dot">🧠</div>
+        <div class="step-badge">Mục tiêu 2027</div>
+        <h3>Level 4 – Tối ưu hóa</h3>
+        <p>AI + Data Lake, dự báo và tối ưu realtime</p>
+      </div>
+      <div class="how-step step-future">
+        <div class="how-step-dot">🚀</div>
+        <div class="step-badge">2030</div>
+        <h3>Level 5 – Tự trị</h3>
+        <p>AI điều hành hoàn toàn, tự ra quyết định</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 6. FEATURES / MODULES                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="features-header">
+      <div class="section-tag">32 Module · 4 Khối chức năng</div>
+      <h2 class="section-title">Toàn bộ tính năng<br>VDCIM 2.0</h2>
+      <p class="section-subtitle">Từ quản lý tài sản, giám sát cảnh báo, vận hành công việc đến phân tích AI — mọi thứ trong một nền tảng thống nhất.</p>
+    </div>
+
+    <div class="features-tabs">
+      <button class="tab-btn active" onclick="filterFeatures('all', this)">Tất cả</button>
+      <button class="tab-btn" onclick="filterFeatures('khoi1', this)">Khối 1 – Hạ tầng & Tài sản</button>
+      <button class="tab-btn" onclick="filterFeatures('khoi2', this)">Khối 2 – Giám sát & Cảnh báo</button>
+      <button class="tab-btn" onclick="filterFeatures('khoi3', this)">Khối 3 – Vận hành</button>
+      <button class="tab-btn" onclick="filterFeatures('khoi4', this)">Khối 4 – Phân tích AI</button>
+    </div>
+
+    <div class="features-grid" id="featuresGrid">
+      <div class="feature-card" data-cat="khoi1" style="border-top-color:var(--blue);">
+        <div class="feature-emoji">🏗️</div>
+        <h3>Quản lý tài sản 5 cấp</h3>
+        <p>Cây hạ tầng: Tổng trạm → Tòa → Tầng → Phòng → Rack → Thiết bị với full vòng đời.</p>
+        <span class="feature-badge badge-current">✓ Đang vận hành</span>
+      </div>
+      <div class="feature-card" data-cat="khoi1" style="border-top-color:var(--blue);">
+        <div class="feature-emoji">🗺️</div>
+        <h3>Visualization 2D/3D + Heatmap</h3>
+        <p>Mặt bằng 3D realtime, heatmap công suất và nhiệt độ, sơ đồ đơn tuyến điện.</p>
+        <span class="feature-badge badge-current">✓ Đang vận hành</span>
+      </div>
+      <div class="feature-card" data-cat="khoi1" style="border-top-color:var(--blue);">
+        <div class="feature-emoji">🔌</div>
+        <h3>Topology Điện & Dữ liệu</h3>
+        <p>Quản lý luồng điện MBA → ATS → MCCB → PDU → Rack và kết nối LAN/Fiber.</p>
+        <span class="feature-badge badge-current">✓ Đang vận hành</span>
+      </div>
+      <div class="feature-card" data-cat="khoi2" style="border-top-color:#3B82F6;">
+        <div class="feature-emoji">📡</div>
+        <h3>Giám sát Realtime Đa giao thức</h3>
+        <p>Hỗ trợ SNMP, BACnet, Modbus — thu thập hàng chục nghìn sensor đồng thời.</p>
+        <span class="feature-badge badge-current">✓ Đang vận hành</span>
+      </div>
+      <div class="feature-card" data-cat="khoi2" style="border-top-color:#3B82F6;">
+        <div class="feature-emoji">🔔</div>
+        <h3>Smart Alerting AI</h3>
+        <p>AI phân mức ưu tiên cảnh báo theo tác động thực tế, tự động khuyến nghị xử lý sự cố.</p>
+        <span class="feature-badge badge-new">🔥 Đang phát triển</span>
+      </div>
+      <div class="feature-card" data-cat="khoi2" style="border-top-color:#3B82F6;">
+        <div class="feature-emoji">🌡️</div>
+        <h3>Thermal Prediction & Hotspot</h3>
+        <p>Dự báo vùng nóng sớm dựa trên xu hướng nhiệt, kích hoạt Dynamic Cooling Optimization.</p>
+        <span class="feature-badge badge-new">🔥 Đang phát triển</span>
+      </div>
+      <div class="feature-card" data-cat="khoi3" style="border-top-color:#16A34A;">
+        <div class="feature-emoji">📋</div>
+        <h3>Work Order Management</h3>
+        <p>Quản lý WO bảo dưỡng, sửa chữa, lắp đặt mới với checklist e-form và workflow tự động.</p>
+        <span class="feature-badge badge-current">✓ Đang vận hành</span>
+      </div>
+      <div class="feature-card" data-cat="khoi3" style="border-top-color:#16A34A;">
+        <div class="feature-emoji">⚙️</div>
+        <h3>Automated Provisioning</h3>
+        <p>Tự động cập nhật CMDB khi hoàn thành Work Order — loại bỏ nhập liệu thủ công.</p>
+        <span class="feature-badge badge-roadmap">🗓️ Roadmap 2027</span>
+      </div>
+      <div class="feature-card" data-cat="khoi4" style="border-top-color:var(--red);">
+        <div class="feature-emoji">📈</div>
+        <h3>AI Analytics & ESG Reporting</h3>
+        <p>Báo cáo đa chiều với đầy đủ KPI ISO 30134: PUE, REF, CUE, WUE, CER, ERF — sẵn cho kiểm toán.</p>
+        <span class="feature-badge badge-new">🔥 Đang phát triển</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 7. TESTIMONIALS                                            -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header">
+      <div class="section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">Phản hồi người dùng</div>
+      <h2 class="section-title" style="color:#fff;">Đội ngũ vận hành đánh giá cao<br>VDCIM như thế nào?</h2>
+      <p class="section-subtitle">Hàng trăm kỹ sư vận hành datacenter Viettel tin dùng mỗi ngày.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"VDCIM giúp chúng tôi giảm thời gian phát hiện sự cố từ 45 phút xuống còn dưới 5 phút. Khả năng giám sát realtime và cảnh báo ưu tiên thông minh thực sự thay đổi cách chúng tôi vận hành."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">NV</div>
+          <div>
+            <div class="testimonial-name">Nguyễn Văn A</div>
+            <div class="testimonial-role">NOC Manager – Viettel IDC Hà Nội</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Tính năng sơ đồ đơn tuyến và heatmap 2D/3D giúp đội ngũ của tôi lập kế hoạch bố trí thiết bị chính xác hơn nhiều. Mong chờ Digital Twin CFD trong phiên bản tới."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TH</div>
+          <div>
+            <div class="testimonial-name">Trần Thị B</div>
+            <div class="testimonial-role">DC Infrastructure Lead – Viettel TP.HCM</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★☆</div>
+        <p class="testimonial-text">"Quản lý Work Order và SLA tracking trên VDCIM rất trực quan. Khi module AI/ML Predictive Maintenance ra mắt, đây sẽ là công cụ không thể thiếu cho mọi datacenter của Viettel."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LM</div>
+          <div>
+            <div class="testimonial-name">Lê Văn C</div>
+            <div class="testimonial-role">Senior O&M Engineer – Viettel Global DC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 8. CTA                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="cta-tag">Sẵn sàng nâng cấp?</div>
+    <h2>Đưa datacenter của bạn lên<br>cấp độ tiếp theo</h2>
+    <p>Liên hệ đội ngũ VDCIM để được tư vấn lộ trình chuyển đổi từ Level 3 lên Level 4 — phù hợp đặc thù hạ tầng của bạn.</p>
+    <div class="cta-btns">
+      <a href="mailto:vdcim@viettel.com.vn" class="btn-white">📧 Liên hệ tư vấn ngay</a>
+      <a href="#features" class="btn-outline-white">Xem đầy đủ tính năng</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 9. FAQ                                                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header">
+      <div class="section-tag">Câu hỏi thường gặp</div>
+      <h2 class="section-title">Giải đáp thắc mắc<br>về VDCIM 2.0</h2>
+      <p class="section-subtitle">Những câu hỏi phổ biến từ đội ngũ kỹ thuật và quản lý datacenter Viettel.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          VDCIM hiện đang ở mức độ trưởng thành nào theo thang Uptime Institute?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">VDCIM đã đạt Level 3 (Chủ động) với khả năng tích hợp toàn diện dữ liệu hạ tầng vật lý, giám sát realtime đa giao thức và quản lý Work Order điện tử. Mục tiêu chiến lược là đạt Level 4 (Tối ưu hóa với AI) vào năm 2027.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          VDCIM hỗ trợ những giao thức giám sát nào?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Hiện tại VDCIM hỗ trợ đầy đủ SNMP, Modbus TCP/RTU và BACnet — tương đương các sản phẩm hàng đầu thế giới như Schneider EcoStruxure và Vertiv Liebert. Lộ trình 2026-2027 sẽ bổ sung API REST, MQTT và giao thức IoT edge.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Khi nào VDCIM có ESG Dashboard đầy đủ theo ISO 30134?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Module ESG/ISO 30134 KPI Dashboard đang trong giai đoạn phát triển với kế hoạch ra mắt Q3/2026. Dashboard sẽ tự động tính toán và hiển thị đầy đủ PUE, REF, CUE, WUE, CER, ERF phục vụ kiểm toán bền vững và báo cáo ESG.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          VDCIM có kế hoạch hỗ trợ Liquid Cooling không?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Đây là ưu tiên trong lộ trình trung hạn (2027-2028). VDCIM sẽ mở rộng giám sát để quản lý áp suất vòng tuần hoàn, độ tinh khiết chất lỏng điện môi, nhiệt độ dầu vào/ra — phù hợp với cả RDHx, Direct-to-Chip và Immersion Cooling.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          VDCIM tích hợp với hệ thống hiện có của Viettel như thế nào?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">VDCIM đã tích hợp Single Sign-On với Viettel Passport VSA (hỗ trợ MFA), đồng bộ người dùng từ IAM trung tâm. Hệ thống RBAC phân quyền chi tiết đến từng module và hỗ trợ multi-site cho tất cả trung tâm dữ liệu Viettel toàn quốc.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 10. FOOTER                                                 -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-mark">V</div>
+          <div class="nav-logo-text" style="font-size:18px;">VD<span>CIM</span> 2.0</div>
+        </div>
+        <p>Nền tảng quản lý datacenter thông minh của Tổng Công ty Mạng lưới Viettel — hướng tới điều hành tự trị, nhận thức và bền vững trong kỷ nguyên AI.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="#features">Tính năng</a></li>
+          <li><a href="#how">Lộ trình</a></li>
+          <li><a href="#value">So sánh</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Khối chức năng</h4>
+        <ul>
+          <li><a href="#features">Hạ tầng & Tài sản</a></li>
+          <li><a href="#features">Giám sát & Cảnh báo</a></li>
+          <li><a href="#features">Vận hành & WO</a></li>
+          <li><a href="#features">Phân tích & ESG</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><a href="mailto:vdcim@viettel.com.vn">vdcim@viettel.com.vn</a></li>
+          <li><a href="#">Viettel IDC Hà Nội</a></li>
+          <li><a href="#">Viettel IDC TP.HCM</a></li>
+          <li><a href="#">Viettel Global DC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Tổng Công ty Mạng lưới Viettel. All rights reserved.</div>
+      <div class="footer-badges">
+        <span class="footer-badge">ISO 50001</span>
+        <span class="footer-badge">Uptime Level 3</span>
+        <span class="footer-badge">ESG Certified</span>
+        <span class="footer-badge">SSO · RBAC</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- JS                                                         -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<script>
+  // Navigation toggle (mobile)
+  function toggleMenu() {
+    const mob = document.getElementById('navMobile');
+    mob.classList.toggle('open');
+  }
+
+  // FAQ accordion
+  function toggleFaq(el) {
+    const item = el.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Feature filter tabs
+  function filterFeatures(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.feature-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Value card hover select
+  document.querySelectorAll('.value-card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      document.querySelectorAll('.value-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+
+  // Smooth nav shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(13,17,23,0.98)';
+    } else {
+      nav.style.background = 'rgba(13,17,23,0.92)';
+    }
+  });
+
+  // Intersection Observer – fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.value-card, .feature-card, .testimonial-card, .how-step, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
